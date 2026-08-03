@@ -6,7 +6,7 @@ import { Activity, CheckCircle2, XCircle, Loader2, RefreshCw } from 'lucide-reac
  * Health Check Indicator Component
  * Queries the GET /api/health endpoint via Axios and displays backend status.
  */
-export default function HealthBadge() {
+export default function HealthBadge({ compact = false }) {
   const [health, setHealth] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -28,6 +28,29 @@ export default function HealthBadge() {
   useEffect(() => {
     fetchHealth();
   }, []);
+
+  if (compact) {
+    return (
+      <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900/80 border border-slate-800 text-xs">
+        {loading ? (
+          <>
+            <Loader2 className="w-3.5 h-3.5 animate-spin text-indigo-400" />
+            <span className="text-slate-400">Connecting to API…</span>
+          </>
+        ) : error ? (
+          <>
+            <XCircle className="w-3.5 h-3.5 text-rose-400" />
+            <span className="text-rose-400">Backend Offline</span>
+          </>
+        ) : (
+          <>
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="text-emerald-400 font-medium">Backend System Online</span>
+          </>
+        )}
+      </div>
+    );
+  }
 
   return (
     <div className="glass-card rounded-2xl p-6 border border-slate-800 shadow-xl max-w-md w-full">

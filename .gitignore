@@ -24,6 +24,10 @@ wheels/
 .installed.cfg
 *.egg
 
+# Uploads & Temp Media
+uploads/
+backend/uploads/
+
 # SQLite Database
 *.db
 *.sqlite3
