@@ -10,6 +10,7 @@ python-multipart>=0.0.9
 email-validator>=2.1.1
 aiofiles>=23.2.1
 Pillow>=10.2.0
+numpy>=1.26.0
 sentence-transformers>=2.6.0
 faiss-cpu>=1.7.4
 open-clip-torch>=2.24.0

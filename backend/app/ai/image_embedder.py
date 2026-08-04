@@ -1,7 +1,10 @@
 import os
 import math
 from typing import List, Optional
-from PIL import Image
+try:
+    from PIL import Image
+except ImportError:
+    Image = None
 
 _openclip_model = None
 _openclip_preprocess = None
